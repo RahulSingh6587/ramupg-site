@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rent receipt – Ramu PG</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wrap doc" style="text-align:center">
+  <h1>Rent receipt</h1>
+  <p id="msg">Opening your receipt…</p>
+  <p><a id="open" href="#" hidden>Tap here if it does not open</a></p>
+</main>
+<script>
+  (function () {
+    var c = new URLSearchParams(location.search).get('c') || '';
+    var msg = document.getElementById('msg');
+    if (!/^[A-Za-z0-9_-]{8,32}$/.test(c)) {
+      msg.textContent = 'This receipt link is not valid. Please ask your PG owner to send it again.';
+      return;
+    }
+    var url = 'https://huyagdvkgwtjrsvxaybq.supabase.co/functions/v1/receipt?c=' + encodeURIComponent(c);
+    var a = document.getElementById('open');
+    a.href = url;
+    a.hidden = false;
+    location.replace(url);
+  })();
+</script>
+</body>
+</html>
