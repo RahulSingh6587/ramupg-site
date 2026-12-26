@@ -19,3 +19,16 @@ footer { text-align: center; color: var(--muted); padding: 40px 20px; font-size:
 .doc { padding: 40px 20px; }
 .doc h1 { color: var(--dark); }
 .doc h2 { margin-top: 32px; font-size: 1.2rem; }
+
+/* help */
+.langs { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: .9rem; color: var(--muted); margin-bottom: 16px; }
+.langs a { text-decoration: none; }
+.langs a.on { font-weight: 700; color: var(--teal); }
+.toc { background: #f0fdfa; border: 1px solid #b2dfdb; border-radius: 12px; padding: 16px 20px; margin: 24px 0; }
+.toc ol { margin: 8px 0 0; padding-left: 22px; }
+.toc a { text-decoration: none; }
+.doc section { margin-top: 40px; scroll-margin-top: 16px; }
+.doc section h2 { margin-top: 0; padding-bottom: 6px; border-bottom: 2px solid #e0f2f1; color: var(--dark); font-size: 1.35rem; }
+.doc section h3 { margin: 20px 0 6px; font-size: 1.05rem; }
+.doc li { margin: 4px 0; }
+.tip { background: #fffbeb; border-left: 4px solid #f59e0b; border-radius: 6px; padding: 10px 14px; }
