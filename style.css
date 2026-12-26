@@ -4,6 +4,7 @@ body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, san
 .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 a { color: var(--teal); }
 .hero { background: linear-gradient(135deg, var(--teal), var(--dark)); color: #fff; padding: 64px 0 56px; text-align: center; }
+.hero .logo { display: block; margin: 0 auto 12px; border-radius: 22px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
 .hero h1 { font-size: 3rem; margin: 0; }
 .tag { font-size: 1.25rem; opacity: .95; margin: 8px 0 28px; }
 .btn { display: inline-block; background: #fff; color: var(--dark); font-weight: 700; padding: 14px 28px; border-radius: 999px; text-decoration: none; }
