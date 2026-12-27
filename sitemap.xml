@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ramupg.com/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ramupg.com/help/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramupg.com/help/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://ramupg.com/help/ta/"/>
+    <xhtml:link rel="alternate" hreflang="te" href="https://ramupg.com/help/te/"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://ramupg.com/help/kn/"/>
+  </url>
+  <url>
+    <loc>https://ramupg.com/help/te/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramupg.com/help/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://ramupg.com/help/ta/"/>
+    <xhtml:link rel="alternate" hreflang="te" href="https://ramupg.com/help/te/"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://ramupg.com/help/kn/"/>
+  </url>
+  <url>
+    <loc>https://ramupg.com/help/kn/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramupg.com/help/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://ramupg.com/help/ta/"/>
+    <xhtml:link rel="alternate" hreflang="te" href="https://ramupg.com/help/te/"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://ramupg.com/help/kn/"/>
+  </url>
+  <url>
+    <loc>https://ramupg.com/help/ta/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramupg.com/help/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://ramupg.com/help/ta/"/>
+    <xhtml:link rel="alternate" hreflang="te" href="https://ramupg.com/help/te/"/>
+    <xhtml:link rel="alternate" hreflang="kn" href="https://ramupg.com/help/kn/"/>
+  </url>
+  <url>
+    <loc>https://ramupg.com/privacy/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.3</priority>
+  </url>
+</urlset>
