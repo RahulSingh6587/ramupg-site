@@ -32,6 +32,7 @@
       <li><a href="#scan">Scan paper forms</a></li>
       <li><a href="#rent">Monthly rent</a></li>
       <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#expenses">Expenses and profit</a></li>
       <li><a href="#announce">Announcements and blood requests</a></li>
       <li><a href="#settings">Settings</a></li>
       <li><a href="#faq">Questions and answers</a></li>
@@ -50,6 +51,7 @@
     <p>The app updates itself. Small updates come quietly. Close the app fully and open it again to get them.</p>
     <p>For a bigger update, the app shows <b>Update available</b>. Tap <b>Update</b>. Then tap <b>Download update</b>, open the file and tap <b>Install</b>.</p>
     <p class="tip"><b>Tip:</b> If the app shows <b>Update required</b>, install the new version to continue.</p>
+    <p>After an update, the app shows <b>What's new</b> once, with the changes in that update.</p>
   </section>
 
   <section id="signup">
@@ -84,6 +86,8 @@
       <li>Under <b>Your details</b>, enter your <b>Full name</b> and <b>Mobile number</b>.</li>
       <li>Under <b>UPI for collecting rent (optional)</b>, enter your UPI ID and the name shown in payment apps. You can skip this and add it later.</li>
       <li>Under <b>Your first property</b>, enter the <b>PG / property name</b> and <b>Address</b>.</li>
+      <li>If you like, add the <b>Google Maps link (optional)</b>. Tap <b>Find my PG on Google Maps</b>, tap Share in Google Maps, copy the link and paste it here.</li>
+      <li>Under <b>PG size</b>, enter <b>Total beds</b> and <b>Beds filled now</b>. Rough numbers are fine. You can add the rooms later.</li>
       <li>Tap <b>Continue</b>.</li>
     </ol>
   </section>
@@ -95,9 +99,23 @@
     <ol>
       <li>In <b>Rooms</b>, tap the house icon at the top (<b>Add property</b>).</li>
       <li>Enter the <b>Name</b> and <b>Address</b>.</li>
+      <li>Under <b>PG size</b>, enter <b>Total beds</b> and <b>Beds filled now</b>.</li>
       <li>Tap <b>Save</b>.</li>
     </ol>
     <p>To change or remove a property, tap the menu (⋮) next to its name. Choose <b>Edit property</b> or <b>Delete property</b>. You can delete a property only after all its tenants move out. You cannot delete your only property.</p>
+
+    <h3>Quick room setup (all rooms at once)</h3>
+    <p>Add all the rooms of a PG in one go, instead of one by one.</p>
+    <ol>
+      <li>In <b>Rooms</b>, tap the menu (⋮) next to the property and choose <b>Quick room setup</b>. For a new PG with no rooms, you can also tap <b>Create all rooms at once</b>.</li>
+      <li>Under <b>Room names</b>, choose a style: <b>101, 201</b> (floor numbers), <b>A1, B1</b> (floor letters) or <b>1, 2, 3</b>.</li>
+      <li>For floor numbers, switch on <b>Rooms on the ground floor too (G1, G2…)</b> if you have ground floor rooms.</li>
+      <li>Enter <b>Floors</b> and <b>Rooms per floor</b> (or <b>Number of rooms</b> for 1, 2, 3).</li>
+      <li>Enter <b>Beds per room</b> and, if you like, the <b>Default rent per bed</b>.</li>
+      <li>Check the preview. It shows the room names and how many rooms and beds will be added. Rooms that already exist are skipped.</li>
+      <li>Tap <b>Create rooms</b>.</li>
+    </ol>
+    <p class="tip"><b>Tip:</b> If some rooms have different beds or rent, tap that room later and tap <b>Edit room</b>.</p>
 
     <h3>Add a room</h3>
     <ol>
@@ -139,6 +157,7 @@
       <li>Tick the boxes that apply: <b>Advance received</b>, <b>First month's rent received</b>, or <b>Rent paid up to last month</b> (for old tenants). Choose <b>Paid by</b> cash or bank.</li>
       <li>Tap <b>Save</b>.</li>
     </ol>
+    <p>If you ticked the advance or first rent, the app records those payments and offers to send a receipt.</p>
     <p class="tip"><b>Tip:</b> If the mobile number is already saved for another tenant, the app warns you. Tap <b>Fix number</b> to correct it.</p>
 
     <h3>Find a tenant</h3>
@@ -149,7 +168,7 @@
     <ul>
       <li>Tap <b>Call</b> or <b>WhatsApp</b> to contact them.</li>
       <li>See <b>Rent / month</b>, <b>Advance</b> and <b>Due now</b>.</li>
-      <li>See the <b>Dues</b> and <b>Payments</b> tabs.</li>
+      <li>See the <b>Dues</b> and <b>Payments</b> tabs. Tap a payment to send its receipt.</li>
       <li>Tap <b>View</b> to see the Aadhaar photos.</li>
       <li>From the menu (⋮), tap <b>Ask for Google review</b> or <b>Send PG location</b>. These show after you add the Google links to the property.</li>
     </ul>
@@ -217,6 +236,7 @@
       <li>Tap <b>Send receipt</b>.</li>
       <li>Tap <b>Send on WhatsApp</b> to send a receipt link. Or tap <b>Share PDF</b>.</li>
     </ol>
+    <p>To send a receipt later, open the tenant, go to the <b>Payments</b> tab and tap the payment. Payments made on the same day (like advance + first rent) come on one receipt. While the tenant stays, the receipt also shows the security deposit you hold.</p>
     <p class="tip"><b>Tip:</b> Add your PAN in <b>Profile &amp; UPI</b>. It is shown on receipts, so tenants can claim HRA.</p>
 
     <h3>Send a rent reminder</h3>
@@ -231,9 +251,13 @@
 
   <section id="dashboard">
     <h2>7. Dashboard</h2>
-    <p>The <b>Dashboard</b> tab shows how your PG is doing this month.</p>
+    <p>The <b>Dashboard</b> tab shows how your PG is doing this month. The month bar at the top changes all the cards. Use the arrows to see the previous or next month.</p>
     <ul>
-      <li><b>Collection</b>: money collected this month, out of the total rent. Use the arrows to see the previous or next month.</li>
+      <li><b>Get started</b>: a checklist for new owners: add rooms, add your UPI ID, add tenants. Tap <b>Hide</b> (✕) to close it.</li>
+      <li><b>PG size</b>: compares the PG size you told us with the rooms and tenants in the app (for example "Finish setting up … 20 of 40 beds added"). Tap <b>Quick room setup</b>, <b>Scan forms</b> or <b>Add tenant</b> to add the rest. Tap <b>Later</b> to hide it for a few days.</li>
+      <li><b>Today</b>: whose rent is due today (with a <b>Remind</b> button), how many are overdue, and how many beds are empty.</li>
+      <li><b>Collection</b>: money collected in the month, out of the total rent.</li>
+      <li><b>Profit</b>: rent collected minus expenses for the month. See <a href="#expenses">Expenses and profit</a>.</li>
       <li><b>Paid</b>, <b>Pending</b> and <b>Overdue</b>: tap one to see those tenants.</li>
       <li><b>Rooms</b>, <b>Tenants</b> and <b>Beds filled</b>: quick counts.</li>
       <li><b>Due / Overdue</b>: tenants who still owe rent, with <b>Remind</b> and <b>Mark paid</b> buttons.</li>
@@ -250,8 +274,23 @@
     <p class="tip"><b>Tip:</b> Pull the screen down, or tap the refresh icon, to load the latest numbers.</p>
   </section>
 
+  <section id="expenses">
+    <h2>8. Expenses and profit</h2>
+    <p>Add your PG costs to see your real profit. Open the <b>Expenses</b> tab at the bottom.</p>
+    <h3>Add an expense</h3>
+    <ol>
+      <li>Tap <b>Add expense</b>.</li>
+      <li>Choose the <b>Category</b>, like <b>Electricity</b>, <b>Staff salary</b> or <b>Groceries &amp; food</b>.</li>
+      <li>Enter the <b>Amount</b> and <b>Date</b>.</li>
+      <li>If you have more than one PG, choose the <b>PG</b>, or <b>All PGs (shared)</b>.</li>
+      <li>For costs like salary or building rent, switch on <b>Repeat every month</b>. The app adds it automatically every month.</li>
+      <li>Tap <b>Save expense</b>.</li>
+    </ol>
+    <p>The Expenses screen shows <b>Rent collected</b>, <b>Spent</b> and <b>Profit</b> (or <b>Loss</b>) for the month, and <b>Where the money went</b> by category. Tap an expense to change or delete it.</p>
+  </section>
+
   <section id="announce">
-    <h2>8. Announcements and blood requests</h2>
+    <h2>9. Announcements and blood requests</h2>
     <h3>Send an announcement</h3>
     <p>Tell all tenants about water cuts, rules, festivals and more.</p>
     <ol>
@@ -280,22 +319,26 @@
   </section>
 
   <section id="settings">
-    <h2>9. Settings</h2>
-    <p>Open the <b>Settings</b> tab at the bottom.</p>
+    <h2>10. Settings</h2>
+    <p>On the <b>Dashboard</b>, tap the gear icon (⚙️) at the top.</p>
     <ul>
       <li><b>Profile &amp; UPI</b>: change your name, mobile number, UPI ID, UPI display name and <b>PAN (optional)</b>. Tap <b>Save</b>.</li>
       <li><b>Share this app</b>: shows a QR code. Another PG owner scans it with their phone camera to install the app. Or tap <b>Share link (WhatsApp, SMS...)</b>.</li>
       <li><b>Contact us</b>: call or email us for help.</li>
+      <li><b>Report a problem</b>: tell us if something is not working. Your app version and recent error messages are sent with it, to help us fix it.</li>
+      <li><b>User guide</b>: opens this guide in your language.</li>
       <li><b>Language</b>: choose English, தமிழ், తెలుగు or ಕನ್ನಡ. Choose <b>Phone language</b> to follow your phone.</li>
+      <li><b>Theme</b>: choose <b>Light</b>, <b>Dark</b> or <b>Same as phone</b>.</li>
       <li><b>Check for updates</b>: looks for a new version of the app.</li>
       <li><b>Sign out</b>: signs you out on this phone. Your data stays safe.</li>
-      <li><b>Delete account</b>: deletes your account and all data forever. Type <b>DELETE</b> and tap <b>Delete forever</b>. See <a href="/delete-account/">Delete your account</a>.</li>
     </ul>
+    <h3>Delete your account</h3>
+    <p>Open <b>Profile &amp; UPI</b> and tap <b>Delete account</b> at the bottom. Type <b>DELETE</b> and tap <b>Delete forever</b>. This deletes your account and all data forever. See <a href="/delete-account/">Delete your account</a>.</p>
     <p class="tip"><b>Tip:</b> Tamil, Telugu and Kannada are machine translated. Tell us if something reads wrong.</p>
   </section>
 
   <section id="faq">
-    <h2>10. Questions and answers</h2>
+    <h2>11. Questions and answers</h2>
     <h3>Is my data safe?</h3>
     <p>Yes. Your data is stored safely online. Only you can see it. Tenant photos and Aadhaar copies are kept private. Read our <a href="/privacy/">privacy policy</a>.</p>
 
@@ -312,7 +355,7 @@
     <p>No. Install the app on the new phone. Sign in with the same email or Google account.</p>
 
     <h3>How do I get help?</h3>
-    <p>Email <a href="mailto:support@ramupg.com">support@ramupg.com</a>, or go to <b>Settings</b> → <b>Contact us</b>.</p>
+    <p>Email <a href="mailto:support@ramupg.com">support@ramupg.com</a>, or go to <b>Settings</b> → <b>Contact us</b>. If something is not working, use <b>Settings</b> → <b>Report a problem</b>.</p>
   </section>
 
   <p><a href="/privacy/">Privacy policy</a> · <a href="/">ramupg.com</a></p>
