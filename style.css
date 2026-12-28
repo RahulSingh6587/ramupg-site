@@ -71,3 +71,6 @@ table.prices th { background: #f9fafb; color: var(--dark); }
   .topnav .links a.cta { padding: 4px 12px; }
   .hero h1 { font-size: 2.4rem; }
 }
+.price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.price-grid .price-card { margin: 0; }
+.price-card .tier { font-weight: 600; margin: 0 0 4px; }
