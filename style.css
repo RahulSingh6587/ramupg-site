@@ -67,10 +67,39 @@ table.prices th { background: #f9fafb; color: var(--dark); }
 .contact-card span { font-size: 1.2rem; font-weight: 700; color: var(--teal); }
 .contact-card small { color: var(--muted); }
 @media (max-width: 560px) {
-  .topnav .links { gap: 4px 12px; font-size: .92rem; }
   .topnav .links a.cta { padding: 4px 12px; }
   .hero h1 { font-size: 2.4rem; }
+}
+/* Phones: logo + Download on the first row, the other links on a second row. */
+@media (max-width: 640px) {
+  .topnav .wrap { gap: 6px 14px; }
+  .topnav .links { display: contents; font-size: .92rem; }
+  .topnav .brand { order: 0; }
+  .topnav .links a.cta { order: 1; margin-left: auto; }
+  .topnav .wrap::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  .topnav .links a:not(.cta) { order: 3; }
+  /* Full-width buttons stack evenly; the QR code is only useful on a computer. */
+  .center .btn.solid { display: block; margin: 12px 0 0; }
+  .install img[src="/qr.png"] { display: none; }
+  .install { padding: 20px; }
 }
 .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 .price-grid .price-card { margin: 0; }
 .price-card .tier { font-weight: 600; margin: 0 0 4px; }
+
+/* download page */
+.dl-head { display: flex; align-items: center; gap: 16px; margin: 8px 0 4px; }
+.dl-head img { border-radius: 18px; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.dl-head h1 { margin: 0; line-height: 1.2; }
+.dl-head p { margin: 4px 0 0; }
+.dl-btn { font-size: 1.1rem; padding: 16px 36px; }
+.dl-qr { display: flex; align-items: center; gap: 20px; margin-top: 24px; background: #f9fafb; border-radius: 12px; padding: 16px 20px; }
+.dl-qr img { border-radius: 8px; background: #fff; }
+.steps { padding-left: 22px; }
+.steps li { margin: 10px 0; }
+.steps .small-muted { display: block; }
+@media (max-width: 640px) {
+  .desktop-only { display: none !important; }
+  .dl-btn { display: block; text-align: center; }
+  .dl-head h1 { font-size: 1.7rem; }
+}
