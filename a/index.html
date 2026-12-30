@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rent agreement – Ramu PG</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+  body { background: #f3f4f6; }
+  .ag { max-width: 640px; margin: 0 auto; padding: 20px 16px 40px; }
+  .ag-card { background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,.08); overflow: hidden; margin-bottom: 16px; }
+  .ag-head { background: linear-gradient(135deg, var(--teal), var(--dark)); color: #fff; padding: 18px 20px; }
+  .ag-head .pg { font-size: 1.15rem; font-weight: 700; }
+  .ag-head .sub { font-size: .85rem; opacity: .9; }
+  .ag-body { padding: 16px 20px 20px; }
+  .ag-sum { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; background: #e0f2f1; border-radius: 12px; padding: 12px; margin-bottom: 6px; }
+  .ag-sum > div span, .ag-parties span { display: block; font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .ag-parties b { display: block; }
+  .ag-sum div b { color: var(--teal); }
+  .ag-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .ag-parties > div { background: #f8fafc; border-radius: 10px; padding: 10px; font-size: .9rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .ag-cl h3 { font-size: 1rem; color: var(--teal); margin: 16px 0 4px; }
+  .ag-cl p { margin: 0; line-height: 1.55; }
+  .ag-cl ul { margin: 4px 0 0; padding-left: 20px; line-height: 1.55; }
+  .ag-accept { padding: 18px 20px 20px; }
+  .ag-accept > label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .ag-accept input[type=text] { width: 100%; box-sizing: border-box; padding: 12px; font-size: 1rem; border: 1px solid #cbd5e1; border-radius: 10px; }
+  .ag-accept > label.ag-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; line-height: 1.45; margin-top: 0; }
+  .ag-check input { width: 22px; height: 22px; margin-top: 1px; flex: none; }
+  .ag-btn { display: block; width: 100%; margin-top: 16px; padding: 14px; border: 0; border-radius: 999px; background: var(--teal); color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  .ag-btn:disabled { opacity: .5; }
+  .ag-err { color: #b91c1c; margin: 10px 0 0; }
+  .ag-done { padding: 18px 20px; background: #d1fae5; color: #065f46; }
+  .ag-done b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .ag-done small { display: block; margin-top: 6px; opacity: .8; word-break: break-all; }
+  .ag-msg { text-align: center; padding: 48px 16px; color: var(--ink); }
+  .ag-foot { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main class="ag">
+  <p class="ag-msg" id="msg">Loading your rent agreement…</p>
+  <div id="page" hidden>
+    <div class="ag-card">
+      <div class="ag-head">
+        <div class="pg" id="pg">Rent agreement</div>
+        <div class="sub" id="sub"></div>
+      </div>
+      <div class="ag-body">
+        <div class="ag-parties" id="parties"></div>
+        <div class="ag-sum" id="sum"></div>
+        <div class="ag-cl" id="clauses"></div>
+      </div>
+    </div>
+    <div class="ag-card" id="done" hidden>
+      <div class="ag-done" id="doneText"></div>
+    </div>
+    <div class="ag-card" id="form" hidden>
+      <form class="ag-accept" id="acceptForm">
+        <label class="ag-check"><input type="checkbox" id="agree"> <span>I have read this agreement and I agree to it.</span></label>
+        <label for="name">Type your full name</label>
+        <input type="text" id="name" autocomplete="name" maxlength="80">
+        <button class="ag-btn" id="btn" type="submit" disabled>Accept agreement</button>
+        <p class="ag-err" id="err" hidden></p>
+      </form>
+    </div>
+    <p class="ag-foot">A simple agreement template made with <a href="/">Ramu PG</a>, not legal advice.
+      When you accept, your name, the date and time, and your internet (IP) address are saved as a record.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var API = 'https://huyagdvkgwtjrsvxaybq.supabase.co/functions/v1/agreement';
+  var params = new URLSearchParams(location.search);
+  // Local testing only: ?api=http://127.0.0.1:54321/functions/v1/agreement
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && params.get('api')) API = params.get('api');
+  var c = params.get('c') || '';
+  var $ = function (id) { return document.getElementById(id); };
+  var msg = $('msg');
+  var fail = function (text) { msg.textContent = text; msg.hidden = false; $('page').hidden = true; };
+  if (!/^[A-Za-z0-9_-]{8,32}$/.test(c)) {
+    fail('This agreement link is not valid. Please ask your PG owner to send it again.');
+    return;
+  }
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var date = function (s) { var d = String(s).slice(0, 10).split('-'); return d[2] + ' ' + MON[+d[1] - 1] + ' ' + d[0]; };
+  var when = function (s) {
+    return new Date(s).toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  };
+  var rupees = function (n) { return '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); };
+  var el = function (tag, text, parent) {
+    var e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+
+  function render(r) {
+    var d = r.data || {};
+    document.title = 'Rent agreement' + (d.pg_name ? ' – ' + d.pg_name : '');
+    $('pg').textContent = d.pg_name || 'Rent agreement';
+    $('sub').textContent = (d.title || 'Rent agreement') + (d.made_on ? ' · ' + date(d.made_on) : '');
+    var parties = $('parties');
+    parties.textContent = '';
+    [['Owner', [d.owner_name || 'Owner', d.owner_phone && '+91 ' + d.owner_phone, d.pg_address]],
+     ['Guest', [d.tenant_name, d.father_name && 'S/o or D/o ' + d.father_name, d.tenant_phone && '+91 ' + d.tenant_phone]]]
+      .forEach(function (p) {
+        var box = el('div', null, parties);
+        el('span', p[0], box);
+        p[1].filter(Boolean).forEach(function (line, i) { el(i ? 'div' : 'b', line, box); });
+      });
+    var sum = $('sum');
+    sum.textContent = '';
+    [['Room', d.room || '-'], ['From', d.start_date ? date(d.start_date) : '-'],
+     ['Rent / month', rupees(d.rent)], ['Deposit', rupees(d.deposit)]].forEach(function (s) {
+      var box = el('div', null, sum);
+      el('span', s[0], box);
+      el('b', s[1], box);
+    });
+    var cl = $('clauses');
+    cl.textContent = '';
+    (d.clauses || []).forEach(function (x, i) {
+      el('h3', (i + 1) + '. ' + x.title, cl);
+      if (x.text) el('p', x.text, cl);
+      if (x.items) {
+        var ul = el('ul', null, cl);
+        x.items.forEach(function (it) { el('li', it, ul); });
+      }
+    });
+    if (r.accepted_at) {
+      var done = $('doneText');
+      done.textContent = '';
+      el('b', '✓ Accepted by ' + r.accepted_name, done);
+      el('div', 'On ' + when(r.accepted_at), done);
+      if (r.accepted_hash) el('small', 'Document code: ' + r.accepted_hash.slice(0, 16), done);
+      $('done').hidden = false;
+      $('form').hidden = true;
+    } else {
+      if (d.tenant_name) $('name').placeholder = d.tenant_name;
+      $('done').hidden = true;
+      $('form').hidden = false;
+    }
+    msg.hidden = true;
+    $('page').hidden = false;
+  }
+
+  var update = function () { $('btn').disabled = !($('agree').checked && $('name').value.trim().length >= 2); };
+  $('agree').addEventListener('change', update);
+  $('name').addEventListener('input', update);
+
+  $('acceptForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var err = $('err');
+    err.hidden = true;
+    $('btn').disabled = true;
+    $('btn').textContent = 'Saving…';
+    fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: c, name: $('name').value, agree: $('agree').checked })
+    }).then(function (r) {
+      return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Could not save'); return j; });
+    }).then(function (j) {
+      render(j);
+      $('done').scrollIntoView({ behavior: 'smooth' });
+    }).catch(function (e) {
+      err.textContent = e.message && e.message !== 'Failed to fetch' ? e.message : 'Could not save. Please check your internet and try again.';
+      err.hidden = false;
+      $('btn').textContent = 'Accept agreement';
+      update();
+    });
+  });
+
+  fetch(API + '?c=' + encodeURIComponent(c)).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(render).catch(function (e) {
+    fail(String(e.message) === '404'
+      ? 'Agreement not found. Please ask your PG owner to send it again.'
+      : 'Could not load the agreement. Please check your internet and try again.');
+  });
+})();
+</script>
+</body>
+</html>
