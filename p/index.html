@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#00897b">
+<title>PG – Ramu PG</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+  body { background: #f3f4f6; }
+  .pp { max-width: 560px; margin: 0 auto; padding: 16px 16px 32px; }
+  .pp-head { background: linear-gradient(135deg, var(--teal), var(--dark)); color: #fff; border-radius: 16px; padding: 20px; margin-bottom: 14px; }
+  .pp-head h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 4px; }
+  .pp-head p { margin: 0; opacity: .9; font-size: .92rem; }
+  .pp-head a { color: #fff; }
+  .pp-acts { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .pp-acts a { flex: 1 1 0; min-width: 130px; text-align: center; background: #fff; color: var(--dark); font-weight: 700; text-decoration: none; padding: 11px 12px; border-radius: 999px; }
+  .pp-acts a.wa { background: #25d366; color: #fff; }
+  .pp-card { background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,.08); padding: 16px 18px; margin-bottom: 14px; }
+  .pp-card h2 { font-size: 1.05rem; margin: 0 0 10px; color: var(--dark); }
+  .pp-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #eef2f7; }
+  .pp-row:first-of-type { border-top: 0; }
+  .pp-row .info { flex: 1; }
+  .pp-row b { display: block; }
+  .pp-row small { color: var(--muted); }
+  .pp-free { color: #15803d; font-weight: 700; }
+  .pp-full { color: var(--muted); font-weight: 700; }
+  .pp-ask { background: #25d366; color: #fff; text-decoration: none; font-weight: 700; padding: 8px 14px; border-radius: 999px; font-size: .9rem; white-space: nowrap; }
+  .pp-btn { display: block; text-align: center; background: var(--teal); color: #fff; text-decoration: none; font-weight: 700; padding: 13px; border-radius: 999px; margin-top: 6px; }
+  .pp-text { white-space: pre-line; margin: 0; overflow-wrap: anywhere; }
+  .pp-label { font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 12px 0 2px; }
+  .pp-label:first-of-type { margin-top: 0; }
+  .pp-msg { text-align: center; padding: 48px 16px; }
+  .pp-foot { text-align: center; color: var(--muted); font-size: .82rem; margin-top: 18px; }
+  .pp-foot a { font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+<main class="pp">
+  <p class="pp-msg" id="msg">Loading…</p>
+  <div id="page" hidden>
+    <div class="pp-head">
+      <h1 id="name"></h1>
+      <p id="addr"></p>
+      <div class="pp-acts" id="acts"></div>
+    </div>
+    <section class="pp-card" id="beds" hidden>
+      <h2>Beds available</h2>
+      <div id="bedRows"></div>
+    </section>
+    <section class="pp-card" id="review" hidden>
+      <h2>Staying here?</h2>
+      <p class="pp-text">Your rating on Google helps others find a good PG. It takes 1 minute.</p>
+      <a class="pp-btn" id="reviewBtn" target="_blank" rel="noopener">⭐ Rate us on Google</a>
+    </section>
+    <section class="pp-card" id="rules" hidden>
+      <h2>Rules and contacts</h2>
+      <div id="ruleRows"></div>
+    </section>
+  </div>
+  <p class="pp-foot">Powered by <a href="https://ramupg.com/?ref=pg-page">Ramu PG</a> – the app for PG owners</p>
+</main>
+<script>
+(function () {
+  var API = 'https://huyagdvkgwtjrsvxaybq.supabase.co/functions/v1/pg-page';
+  var params = new URLSearchParams(location.search);
+  // Local testing only: ?api=http://127.0.0.1:54321/functions/v1/pg-page
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && params.get('api')) API = params.get('api');
+  var fromPath = location.pathname.match(/^\/p\/([A-Za-z0-9-]+)\/?$/);
+  var slug = (params.get('s') || (fromPath && fromPath[1]) || '').toLowerCase();
+  var $ = function (id) { return document.getElementById(id); };
+  var fail = function (text) { $('msg').textContent = text; $('msg').hidden = false; $('page').hidden = true; };
+  if (!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(slug)) { fail('This PG page is not available.'); return; }
+  // Show the short address the QR code / NFC card uses.
+  if (params.get('s') && !params.get('api') && history.replaceState) history.replaceState(null, '', '/p/' + slug);
+
+  var el = function (tag, text, parent, cls) {
+    var e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (cls) e.className = cls;
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  var link = function (href, text, parent, cls) {
+    var a = el('a', text, parent, cls);
+    a.href = href;
+    if (/^https:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  };
+  var rupees = function (n) { return '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 0 }); };
+  var sharing = function (n) { return n === 1 ? 'Single room' : n + ' sharing'; };
+  // Text with phone numbers turned into call links.
+  var withPhones = function (text, parent) {
+    var p = el('p', null, parent, 'pp-text');
+    String(text).split(/((?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5})/).forEach(function (part, i) {
+      if (i % 2) link('tel:' + part.replace(/[^\d+]/g, ''), part, p);
+      else if (part) p.appendChild(document.createTextNode(part));
+    });
+    return p;
+  };
+  var countInquiry = function () {
+    var body = JSON.stringify({ slug: slug, kind: 'inquiry' });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(API, body)) return; } catch (e) {}
+    fetch(API, { method: 'POST', body: body, keepalive: true }).catch(function () {});
+  };
+
+  function render(d) {
+    document.title = d.name + ' – PG';
+    $('name').textContent = d.name;
+    var addr = $('addr');
+    addr.textContent = '';
+    if (d.address) el('span', d.address + ' ', addr);
+    if (d.maps_url) link(d.maps_url, 'Map ↗', addr);
+
+    var waLink = function (text) {
+      return 'https://wa.me/91' + d.phone + '?text=' + encodeURIComponent(text);
+    };
+    var hello = 'Hi, I found ' + d.name + ' on its Ramu PG page.';
+    var acts = $('acts');
+    acts.textContent = '';
+    if (d.phone) {
+      link('tel:+91' + d.phone, '📞 Call', acts);
+      var wa = link(waLink(hello + ' I would like to know about rooms and rent.'), 'WhatsApp', acts, 'wa');
+      wa.addEventListener('click', countInquiry);
+    }
+
+    var rows = $('bedRows');
+    rows.textContent = '';
+    if (d.vacancy && d.vacancy.length) {
+      d.vacancy.forEach(function (v) {
+        var row = el('div', null, rows, 'pp-row');
+        var info = el('div', null, row, 'info');
+        el('b', sharing(v.sharing), info);
+        if (v.free_beds > 0) el('span', v.free_beds + (v.free_beds === 1 ? ' bed free' : ' beds free'), info, 'pp-free');
+        else el('span', 'Full', info, 'pp-full');
+        if (v.rent != null) el('small', ' · ' + rupees(v.rent) + ' / month', info);
+        if (d.phone) {
+          var ask = link(waLink(hello + ' Is a ' + sharing(v.sharing).toLowerCase() + ' bed available? Please share the details.'),
+            v.free_beds > 0 ? 'Ask' : 'Waitlist', row, 'pp-ask');
+          ask.addEventListener('click', countInquiry);
+        }
+      });
+      $('beds').hidden = false;
+    } else {
+      $('beds').hidden = true;
+    }
+
+    if (d.review_url) { $('reviewBtn').href = d.review_url; $('review').hidden = false; } else $('review').hidden = true;
+
+    var rr = $('ruleRows');
+    rr.textContent = '';
+    [['Gate timings', d.gate_timings], ['House rules', d.rules], ['Contacts', d.contacts]].forEach(function (x) {
+      if (!x[1]) return;
+      el('div', x[0], rr, 'pp-label');
+      withPhones(x[1], rr);
+    });
+    $('rules').hidden = !rr.childNodes.length;
+
+    $('msg').hidden = true;
+    $('page').hidden = false;
+  }
+
+  fetch(API + '?s=' + encodeURIComponent(slug)).then(function (r) {
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(render).catch(function (e) {
+    fail(String(e.message) === '404'
+      ? 'This PG page is not available.'
+      : 'Could not load the page. Please check your internet and try again.');
+  });
+})();
+</script>
+</body>
+</html>

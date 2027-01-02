@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found – Ramu PG</title>
+<script>
+  // PG pages: ramupg.com/p/<slug> (printed on QR posters / NFC cards) -> /p/?s=<slug>
+  (function () {
+    var m = location.pathname.match(/^\/p\/([A-Za-z0-9-]+)\/?$/);
+    if (m) location.replace('/p/?s=' + encodeURIComponent(m[1].toLowerCase()));
+  })();
+</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="doc wrap" style="text-align:center">
+  <h1>Page not found</h1>
+  <p>This page doesn't exist. <a href="/">Go to ramupg.com</a></p>
+</main>
+</body>
+</html>
